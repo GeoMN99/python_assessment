@@ -1,31 +1,38 @@
 import re
 
 
-def count_specific_word(text: str, search_word: str) -> int:
+def count_specific_word(text, search_word):
     if not text or not search_word:
-        print(f"Occurrences of '{search_word}': 0")
+        print("Occurrences:", 0)
         return 0
 
-    target = search_word.strip().lower()
-    words = re.findall(r"[a-zA-Z0-9]+", text.lower())
+    cleaned_text = re.sub(r"[^a-zA-Z0-9\s]", "", text.lower())
+    cleaned_target = re.sub(r"[^a-zA-Z0-9\s]", "", search_word.lower()).strip()
 
-    count = 0 
+    if not cleaned_target:
+        print("Occurrences:", 0)
+        return 0
+
+    words = cleaned_text.split()
+    count = 0
     for word in words:
-        if word == target:
+        if word == cleaned_target:
             count += 1
 
-    print(f"Occurrences of '{search_word}': {count}")
+    print("Occurrences:", count)
     return count
 
 
-def identify_most_common_word(text: str) -> str | None:
+def identify_most_common_word(text):
     if not text or not text.strip():
-        print("Most common word: None")
+        print("Most common word:", None)
         return None
 
-    words = re.findall(r"[a-zA-Z0-9]+", text.lower())
+    cleaned_text = re.sub(r"[^a-zA-Z0-9\s]", "", text.lower())
+    words = cleaned_text.split()
+
     if not words:
-        print("Most common word: None")
+        print("Most common word:", None)
         return None
 
     word_counts = {}
@@ -42,16 +49,17 @@ def identify_most_common_word(text: str) -> str | None:
             highest_count = count
             most_common = word
 
-    print(f"Most common word: '{most_common}' ({highest_count} times)")
+    print("Most common word:", most_common)
     return most_common
 
 
-def calculate_average_word_length(text: str) -> float:
+def calculate_average_word_length(text):
     if not text or not text.strip():
-        print("Average word length: 0.0")
+        print("Average word length:", 0.0)
         return 0.0
 
-    words = re.findall(r"[a-zA-Z0-9]+", text)
+    cleaned_text = re.sub(r"[^a-zA-Z0-9\s]", "", text)
+    words = cleaned_text.split()
 
     if len(words) == 0:
         average_length = 0.0
@@ -61,28 +69,28 @@ def calculate_average_word_length(text: str) -> float:
         while index < len(words):
             total_characters += len(words[index])
             index += 1
-        average_length = float(total_characters) / len(words)
+        average_length = float(total_characters / len(words))
 
-    print(f"Average word length: {average_length:.2f}")
+    print("Average word length:", average_length)
     return average_length
 
 
-def count_paragraphs(text: str) -> int:
+def count_paragraphs(text):
     if not text or not text.strip():
-        print("Paragraph count: 1")
+        print("Paragraph count:", 1)
         return 1
     else:
         paragraphs = [
-            p.strip() for p in re.split(r"\r?\n\s*\r?\n", text.strip()) if p.strip()
+            p for p in re.split(r"\r?\n\s*\r?\n", text.strip()) if p.strip()
         ]
         paragraph_count = len(paragraphs) if paragraphs else 1
-        print(f"Paragraph count: {paragraph_count}")
+        print("Paragraph count:", paragraph_count)
         return paragraph_count
 
 
-def count_sentences(text: str) -> int:
+def count_sentences(text):
     if not text or not text.strip():
-        print("Sentence count: 1")
+        print("Sentence count:", 1)
         return 1
     else:
         raw_sentences = re.split(r"[.!?]+", text)
@@ -92,7 +100,7 @@ def count_sentences(text: str) -> int:
                 sentences.append(sentence.strip())
 
         sentence_count = len(sentences) if sentences else 1
-        print(f"Sentence count: {sentence_count}")
+        print("Sentence count:", sentence_count)
         return sentence_count
 
 
@@ -104,7 +112,6 @@ if __name__ == "__main__":
         "sentences, and paragraphs to measure patterns and extract actionable insights."
     )
 
-    print("News Article Text Analysis")
     count_specific_word(sample_article, "newsrooms")
     identify_most_common_word(sample_article)
     calculate_average_word_length(sample_article)
